@@ -1,0 +1,104 @@
+  * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .signup-container {
+      background: white;
+      padding: 1.5rem 4rem; /* decreased vertical padding, increased horizontal */
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      max-width: 480px; /* increased width */
+      width: 100%;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 1rem; /* reduced margin */
+      color: #4a148c;
+      letter-spacing: 1.2px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      margin-bottom: 0.25rem;
+      font-weight: 600;
+      color: #4a148c;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="tel"] {
+      padding: 0.5rem 1rem; /* reduced vertical padding */
+      margin-bottom: 1rem;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+      width: 100%; /* full container width */
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus,
+    input[type="tel"]:focus {
+      border-color: #764ba2;
+      outline: none;
+    }
+
+    .submit-btn {
+      background: #764ba2;
+      color: white;
+      padding: 0.7rem; /* reduced height */
+      font-size: 1.1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      width: 100%; /* full width */
+    }
+
+    .submit-btn:hover {
+      background: #5a356f;
+    }
+
+    /* Responsive */
+    @media (max-width: 420px) {
+      .signup-container {
+        margin: 1rem;
+        padding: 1.2rem 2rem; /* adjusted for small screen */
+      }
+    }
+
+
+     .login-container {
+      background: white;
+      padding: 1.5rem 4rem;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      max-width: 480px;
+      width: 100%;
+    }
+
+
+     @media (max-width: 420px) {
+      .login-container {
+        margin: 1rem;
+        padding: 1.2rem 2rem;
+      }
+    }
