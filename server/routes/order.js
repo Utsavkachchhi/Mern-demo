@@ -3,7 +3,7 @@ const router = express.Router();
 const {placeOrder, getAllOrders, updateOrderStatus, getOrderById} = require("../controller/orderController");
 const {authenticatedUser, authorizeRoles} = require("../middleware/authUser");
 
-router.post("/place", authenticatedUser, authorizeRoles("customer"), placeOrder);
+router.post("/place", authenticatedUser, authorizeRoles("user"), placeOrder);
 
 // Admin: View all orders
 router.get("/", authenticatedUser, authorizeRoles("admin"), getAllOrders);

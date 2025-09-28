@@ -19,7 +19,7 @@ const registerUserValidator = [
 
     body("role")
         .optional()
-        .isIn(["admin", "customer"]).withMessage("Role must be either 'admin' or 'customer'"),
+        .isIn(["admin", "user"]).withMessage("Role must be either 'admin' or 'user'"),
 ];
 
 module.exports = {

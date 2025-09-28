@@ -40,6 +40,7 @@ const login = asyncHandler(async (req, res) => {
         name: user.name,
         email: user.email,
         token,
+        role: user.role,
     };
 
     return successResponse(res, "Login successful", responseData);
