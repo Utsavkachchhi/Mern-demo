@@ -4,6 +4,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { signupSchema } from "../../utils/validationSchema"; // your Yup schema file
 import InputField from "../../component/InputField";
 import { registerUser } from "../../api/services/";
+import { showError, showSuccess } from "../../component/Alert";
 
 const Signup = () => {
    const methods = useForm({
@@ -15,7 +16,7 @@ const Signup = () => {
   const onSubmit = async (data) => {
     try {
       // call API
-      await registerUser(data);
+     const response = await registerUser(data);
 
       // remove any query params that might exist (so sensitive values won't stay in URL)
       if (window.history && window.history.replaceState) {
@@ -23,12 +24,11 @@ const Signup = () => {
         window.history.replaceState(null, "", path);
       }
 
-      alert("Signup successful");
+      showSuccess(response?.message || 'Signup successful');
       reset();
     } catch (err) {
-      // show simple alert for now — adapt to toast/UI as needed
       const message = err?.message || err?.error || "Signup failed";
-      alert(message);
+       showError(message || 'Signup failed');
     }
   };
 
@@ -37,7 +37,6 @@ const Signup = () => {
       <div className="signup-container">
         <h2>Create Account</h2>
    <FormProvider {...methods}>
-        {/* no action, rely on react submit handler; noValidate prevents browser native UI */}
         <form onSubmit={handleSubmit(onSubmit)} noValidate>
           <InputField label="Name" name="name"  placeholder="Enter your full name" />
 
@@ -65,7 +64,6 @@ const Signup = () => {
                     </option>
                     <option value="user">User</option>
                     <option value="admin">Admin</option>
-                    {/* add more roles here if needed */}
                   </select>
                 )}
               />

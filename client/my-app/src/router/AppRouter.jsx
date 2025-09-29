@@ -5,6 +5,7 @@ import {ProtectedRoute,
   AdminRoute, 
   RoleBasedRoute,
   MultiRoleRoute } from './RouteGuards';
+import LoadingSpinner from "../component/LoadingSpinner";
 
 const Login = lazy(() => import("../pages/Auth/Login"));
 const Signup = lazy(() => import("../pages/Auth/Signup"));
@@ -19,7 +20,7 @@ const AppRouter = () => {
 
     return (
         <BrowserRouter>
-        <Suspense fallback={<div>Loading...</div>}>
+        <Suspense fallback={<LoadingSpinner />}>
              {/* Routes */}
              <Routes>
               <Route path="/" 
